@@ -38,6 +38,8 @@ Organize all your enemies and NPCs in their respective categories under the node
 
 When working with the Ground TileMap, utilize the 'res://data/tileset/atlas.tres' Tile Set. This particular tile set is the one employed in JDungeon and is composed from the LPC tile sets. Additionally, make certain to adjust the scale to 2.0. Keep the "ysort" feature disabled, but configure the Z Index to -2 to ensure that it remains positioned beneath all other areas.
 
+In the "Areas" node, ensure that the "Ysort" feature is activated. This is important to enable the capability for characters to walk behind objects such as buildings and trees when their positions are lower.
+
 The $Entities.queue_free() at the end of the ready function is to make sure that you do not get duplicate entities in your game.
 
 
