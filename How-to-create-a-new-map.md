@@ -8,7 +8,7 @@ To summarize:
 * These areas are linked through roads, paths, and other elements.
 
 # How to create a new map
-If you want to create a new map you should use the following layout:
+To create a new map, follow this layout structure:
 * World -> Root object (JWord class)
   * Entities -> Node2D containing all entities used for map development
     * Enemies -> Node2D containing all enemies
@@ -41,7 +41,7 @@ func _ready():
 
 Organize all your enemies and NPCs in their respective categories under the nodes "Enemies" and "NPCs," respectively.
 
-When working with the Ground TileMap, utilize the 'res://data/tileset/atlas.tres' Tile Set. This particular tile set is the one employed in JDungeon and is composed from the LPC tile sets. Additionally, make certain to adjust the scale to 2.0. Keep the "ysort" feature disabled, but configure the Z Index to -2 to ensure that it remains positioned beneath all other areas.
+When working with the Ground TileMap, utilize the 'res://data/tileset/atlas.tres' Tile Set. This particular tile set is the one employed in JDungeon and is composed from the LPC tile sets. Additionally, make certain to adjust the scale to 2.0. Keep the "ysort" feature disabled, but configure the Z Index to -2 to ensure that it remains positioned beneath all other areas. This Ground node can be used to make the general shape of the map with its interconnections between different areas.
 
 In the "Areas" node, ensure that the "Ysort" feature is activated. This is important to enable the capability for characters to walk behind objects such as buildings and trees when their positions are lower.
 
@@ -49,9 +49,12 @@ The $Entities.queue_free() at the end of the ready function is to make sure that
 
 
 # How to create a new map area
+To create a new map area, follow this layout structure:
+* Area Name -> Name this Node2D to the name of your area
+  * Base -> TileMap -> Node used for ground, roads, grasses, and other walkable elements.
+  * Entities - > Node2D
+    - Objects -> TileMap
+    - Buildings -> Node2D
+    - ... -> Extend as needed to suit your requirements.
 
-
-TileMap
-ground tiles (not participating in ysort) Z index -1
-scale 2.0
-atlas.tres
+Ensure that you remember to apply a scale of 2.0 to all TileMaps using the 'res://data/tileset/atlas.tres' Tile Set. Activate the "ysort" feature for all nodes except the Base Node. For the Base node, set its Z Index to -1.
