@@ -22,6 +22,10 @@ Construct this hierarchical structure and attach a script to the World node that
 In the "ready" function, ensure that you inform the JWorld class about the locations of specific entities before invoking its "super" function.
 
 ``` python
+extends JWorld
+
+...
+
 func _ready():
 	map_to_sync = $Entities/Map
 	enemies_to_sync = $Entities/Enemies
@@ -31,6 +35,7 @@ func _ready():
 
 	# To avoid duplicates, remove these placeholders, they are only used in the editor
 	$Entities.queue_free()
+...
 
 ```
 
