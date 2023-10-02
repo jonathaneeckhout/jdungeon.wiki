@@ -50,7 +50,7 @@ Finally, be sure to thoroughly test the weapon within the game environment. Wand
 
 TODO: The weapons do not have a stat value yet, this will be implemented soon
 
-## Armour
+## Armours
 Just as with weapons, the initial step for armor creation involves designing and drawing the images.
 
 The armor image should be divided into separate images for each body piece. In this game, the body pieces consist of the head, body, left arm, right arm, left leg, and right leg. Each body piece should cover the [base character images](https://github.com/jonathaneeckhout/jdungeon/tree/main/assets/player/base). You can refer to an example of armor sprites here: [armor sprites example](https://github.com/jonathaneeckhout/jdungeon/tree/main/assets/equipment/armour/chainmail).
