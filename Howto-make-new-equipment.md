@@ -57,5 +57,14 @@ The armor image should be divided into separate images for each body piece. In t
 
 Ensure that the armor images maintain the same resolutions as the base character's images.
 
+Store the armour assets within a dedicated folder in the [armour asset directory](https://github.com/jonathaneeckhout/jdungeon/tree/main/assets/equipment/armour).
+
+Following this, you can generate a new scene. The simplest approach is to create a StaticBody2D and assign it the name of your armour piece. The name of the armour piece should contain the part were it is worn.
+
+Examples:
+- ChainMailArms
+- ChainMailBody
+
+Subsequently, attach a new script to it, extending it from the JItem class.
 
 TODO: The armours do not have a stat value yet, this will be implemented soon
