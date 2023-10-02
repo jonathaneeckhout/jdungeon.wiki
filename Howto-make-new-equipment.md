@@ -61,10 +61,59 @@ Store the armour assets within a dedicated folder in the [armour asset directory
 
 Following this, you can generate a new scene. The simplest approach is to create a StaticBody2D and assign it the name of your armour piece. The name of the armour piece should contain the part were it is worn.
 
-Examples:
+Example names:
 - ChainMailArms
 - ChainMailBody
+- ChainMailHelm
+- ChainMailLegs
 
 Subsequently, attach a new script to it, extending it from the JItem class.
+
+For single sprite body pieces (Body and Helm) the node layout should be like this:
+
+* Your armour piece -> StaticBody2D with script extending JItem
+  * Collisionshape2D -> This shape is utilized for picking up your armour piece when it's looted; it should match the dimensions of the "Sprite" node.
+  * Sprite -> This sprite is used to visually represent the armour piece when it's dropped in the game world.
+  * EquipmentSprite -> This sprite is employed when the armour is wielded.
+  * Icon ->  This sprite is used in bags, equipment panels, and similar contexts.
+
+For double sprite body pieces (arms and legs) the node layout should be like this:
+
+* Your armour piece -> StaticBody2D with script extending JItem
+  * Collisionshape2D -> This shape is utilized for picking up your armour piece when it's looted; it should match the dimensions of the "Sprite" node.
+  * Sprite -> This sprite is used to visually represent the armour piece when it's dropped in the game world.
+    * Right (optional)
+    * Left (optional)
+  * EquipmentSpriteRight -> This sprite is employed when the armour is wielded for the right arm.
+  * EquipmentSpriteLeft -> This sprite is employed when the armour is wielded for the left arm.
+  * Icon ->  This sprite is used in bags, equipment panels, and similar contexts.
+
+You should also modify the script to align with the armour piece's name. An example script for an Axe would appear like this:
+
+``` python
+extends JItem
+
+
+func _init():
+	super()
+
+	item_class = "ChainMailArms"
+	equipment = true
+	equipment_slot = "Arms"
+```
+
+
+Ensure that only the "Item" sprite is visible.
+Next, you should register your armour piece within the game, enabling its availability in vendors and potential drops by enemies. This registration can be accomplished in the [Root scene](https://github.com/jonathaneeckhout/jdungeon/blob/main/scenes/root/Root.gd) using the following code (modify it to the name and scene path of your armour piece):
+
+```python
+func register_items():
+...
+	J.register_item_scene("LeatherLegs", "res://scenes/items/equipment/armour/leatherlegs/LeatherLegs.tscn")
+...
+```
+
+Finally, be sure to thoroughly test the armour piece within the game environment. Wander around, engage in combat with enemies, and assess whether the armour piece seamlessly integrates with the overall gaming experience.
+
 
 TODO: The armours do not have a stat value yet, this will be implemented soon
