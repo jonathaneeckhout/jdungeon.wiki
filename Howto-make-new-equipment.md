@@ -1,0 +1,1 @@
+# Guideline to making new equipment items
