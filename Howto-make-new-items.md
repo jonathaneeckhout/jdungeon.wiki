@@ -1,4 +1,4 @@
-# Guideline to making new equipment items
+# Guideline to making new items
 This guide will walk you through the process of creating new items that can be seamlessly integrated into the game.
 
 ## Weapons
