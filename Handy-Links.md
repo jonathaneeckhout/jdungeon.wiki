@@ -9,3 +9,6 @@
 # Art
 - http://www.cr31.co.uk/stagecast/wang/blob.html
 - [the bible of map development](https://docs.google.com/document/d/1fAlf2MwEFTwePwzbP3try1H0aYa9kpVBHPBkyIq-caY/edit)
+
+# Game logic
+- Great article about what behavior trees are: http://web.archive.org/web/20140402204854/http://www.altdevblogaday.com/2011/02/24/introduction-to-behavior-trees/
