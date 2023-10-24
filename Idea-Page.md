@@ -22,3 +22,103 @@ I would forecast at some point in the future being able to re-establish the miss
 
 
 Inside the forest there are treetrunkguys and zombie lumberjacks: controlled by a mushroom on their head (yes I did watch the last of us)
+
+# Skills
+
+## Skills and abilities 
+For reference, a skill refers to any unlockable class related feature, while ability refers to any skill that requires the player to perform an action of some sort(other than being in an applicable situations). 
+These are merely ideas to consider
+
+### Percentage based effects: 
+abilities like healing and damage use a percentage based on the character’s stats rather than having any static or additive values. Healing is based on maximum health of the target and the user’s healing skill. Damage is based on the strength stat (being listed as a % of said stat, for example, “Attack that deals 50% damage”). This makes balance a breeze and comparing values becomes easier for the player.   
+
+
+### Non-spammable skills:
+non-spammable skills refers to abilities that don’t have much benefit when used without thought, be it because they have a considerable cost or simply because of a downside.
+
+
+### Stat boost skills: 
+some skills could simply grant a plain stat boost that benefits the user. 
+
+Define optimal kill times: we should get an idea of the kill time that we want in average. This really depends on how active the combat is, the expected skill ceiling and how strategic we want it to feel.
+
+
+
+## Skill effect examples
+Some examples of what we want to be possible as to know what we should implement code-wise to support it.
+
+### Status effects: 
+it should be possible to attach an effect to a target that will proceed to keep triggering without any need to reference the original user. Status effects should have no need to know about their user or have a fail safe as to keep them working even if their user is no longer available.
+
+### Selective targeting: 
+abilities that can selectively affect specific kinds of targets. For example, an AoE heal will try to find allied creatures to heal within it’s activation area.
+
+### Temporary stat changes: 
+stats should be capable of being altered for an arbitrary amount of time and then have them return to normal. 
+
+### World affecting skills: 
+an ability could potentially need access to the world in order to do something. Like an ability that causes the ground to become impassable.  
+
+### Arbitrary conditional effects: 
+some effects may need access to arbitrary data in order to perform their effect. An ability could cause an status effect that deals damage per distance traveled by the target. This means that the ability would need to constantly monitor the target’s position changes. Some effects may simply have a different appearance during certain times of the day or in certain environments, etc.
+
+### Override certain mechanics: 
+abilities may need to prevent and replace certain mechanics from characters, this could be done by making certain effects like dealing damage be stored in a variable, and replacing said Callable with a different function (the getter would always return the default Callable if it the replacement where to become invalid unexpectedly)
+Main way would be to use status effects and have characters take them into account for certain methods (for example, have health check if it has a defense boost before reducing damage). This can be slow and hard to scale for complex abilities, however
+Another way is to have abilities simply pass a Resource with a bunch of information on it’s effects instead of directly affecting the target. This means that abilities simply construct the Resource (with things like the amount of damage dealt and whatnot) which the target reads and applies on themselves.
+
+## Passive ability examples
+Keep in mind that all mentions of “mana” refer to a resource of sorts. Not necessarily actual magical mana
+
+### Mana shield: 
+when the user takes damage, a percentage of the damage is reduced from the user’s mana instead.   
+
+### Berserk: 
+attack speed increases as health decreases
+
+### Mana steal: 
+gain mana/energy when using abilities that don’t cost mana
+
+### Protection: 
+allies redirect part of their damage to the user which is then reduced (perfect for a summoner type character that can guarantee having allies)
+
+### First strike:
+attacks against targets at full health deal extra damage
+
+### Evasive:
+when not attacking, all damage is reduced.
+
+### Opportunist: 
+enemies that are not currently attacking you take increased damage from you (only once every X seconds, cooldown is separate per target).
+
+### Power grip: 
+two handed weapons can be wielded in one hand
+
+### Doom bringer: 
+all attacks deal less damage, but deal an extra damage over time which totals to more than the original amount
+
+### Tackle: 
+pushes the target away
+
+### Ghost cuts: 
+basic attack’s hitboxes do not disappear upon attack completion, instead they linger for a certain amount of time, only a limited amount of these can exist at a time
+
+## Active ability examples
+### Seeking shards: 
+spawn a group of projectiles, that seek and hit the nearest enemy, cannot choose the target
+
+### Empower: 
+next attack deals extra damage (for use during combat downtime, interrupted by attack actions if done before it finishes) 
+
+### Blind: 
+target becomes unable to target non-allies for a duration (requires denying the target from acquiring specific targets)
+
+### Equalize:
+reduces target health based on the user’s missing health
+
+### Entrench: 
+reduces movement speed, but raises defense
+
+### Magic circle: 
+sets a trap that explodes if a hostile steps on it
+  
