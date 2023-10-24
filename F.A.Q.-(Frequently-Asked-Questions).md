@@ -17,3 +17,6 @@ Answer: We have a loose direction outlined for it here https://github.com/jonath
 
 ## Why are we using the .NET version of Godot?
 Answer: There are certain integrations that just work better from the C#/C++ side of the house. We get access to the full .NET framework/package ecosystem. Note: While we will have some C# in the project, we are very much still writing the majority in GDScript. This may change overtime, but just because we're using the .NET release, don't feel like you can't contribute if you don't know C#. We use both C# and GDScript and welcome contributions in either.
+
+## Will JDungeon be exported to web?
+JDungeon will probably never be exported to web as the game relies on UDP packets to sync between server and client. UDP is not supported in web thus this is a technical barrier to have it running there.
