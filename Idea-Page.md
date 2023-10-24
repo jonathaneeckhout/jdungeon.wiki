@@ -23,7 +23,7 @@ I would forecast at some point in the future being able to re-establish the miss
 
 Inside the forest there are treetrunkguys and zombie lumberjacks: controlled by a mushroom on their head (yes I did watch the last of us)
 
-# Skills
+# Skills (Nancok)
 
 ## Skills and abilities 
 For reference, a skill refers to any unlockable class related feature, while ability refers to any skill that requires the player to perform an action of some sort(other than being in an applicable situations). 
