@@ -12,3 +12,4 @@
 
 # Game logic
 - Great article about what behavior trees are: http://web.archive.org/web/20140402204854/http://www.altdevblogaday.com/2011/02/24/introduction-to-behavior-trees/
+- A short explanation about the composition design pattern: https://www.youtube.com/watch?v=rCu8vQrdDDI
