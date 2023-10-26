@@ -20,3 +20,7 @@ Answer: There are certain integrations that just work better from the C#/C++ sid
 
 ## Will JDungeon be exported to web?
 JDungeon will probably never be exported to web as the game relies on UDP packets to sync between server and client. UDP is not supported in web thus this is a technical barrier to have it running there.
+
+## Why am I seeing a "Could not find base class "_BASE_" Error?
+This is a known issue with script templates and using an external editor. See here: https://github.com/godotengine/godot/issues/79236
+Shouldn't impact your ability to run the project or even use the script_templates that are included.
