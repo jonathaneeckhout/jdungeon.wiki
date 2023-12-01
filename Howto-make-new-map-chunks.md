@@ -5,3 +5,24 @@ Every Shard is comprised of a collection of unalterable map chunks interconnecte
 
 This tutorial will delve into the intricacies of generating a new map chunk, serving as the foundational building block for the expansive and immersive world of JDungeon. Follow the steps outlined here to seamlessly integrate your custom map into the game universe. Let's embark on the journey of bringing your unique vision to life within the JDungeon landscape.
 
+## Technical details of a map chunk
+To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene. This scene, inheriting from the World class, can be exemplified with the provided code snippet found here: 
+
+``` python
+extends World
+
+func _ready():
+	map_to_sync = $Entities/Map
+	enemies_to_sync = $Entities/Enemies
+	npcs_to_sync = $Entities/NPCs
+	player_respawn_locations = $PlayerRespawnLocations
+	portals_to_sync = $Portals
+
+	super()
+
+	# To avoid duplicates, remove these placeholders, they are only used in the editor
+	$Entities.queue_free()
+
+```
+
+The visual representation of the map chunk is achieved through the utilization of tilemaps. Ensure that the tilemap is configured with a scale of 2.0, matching the scale of the employed tileset. Maintain a map size of 128 x 128 tiles to establish the appropriate dimensions for the map chunk.
