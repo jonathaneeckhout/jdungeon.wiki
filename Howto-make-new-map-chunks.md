@@ -7,6 +7,16 @@ This tutorial will delve into the intricacies of generating a new map chunk, ser
 
 ## Technical details of a map chunk
 To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene.
+Here you can see an example of a map chunk's scene tree.
+* World
+  * Entities -> Grouping for all entities that should be synced from server to client
+    * Enemies -> Enemies to be synced from server to client
+    * NPCs -> NPCs to be sycned from server to client
+    * Map -> The map used by server and client. 
+      * Ground -> The ground layer, ground tiles, paths, ect
+      * Deco -> items on top of the ground, buildings, plants, ...
+  * PlayerRespawnLocations -> Node grouping all the locations a player can spawn upon when died
+  * Portals -> Node group of all portals to interconnect servers with eachother
 
 ![world_layout](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/4f0ded44-d102-4ab3-b286-4ae2b9942db2)
 
