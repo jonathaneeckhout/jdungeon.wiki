@@ -52,4 +52,12 @@ An important thing to do is to fill the edges and corner with an impenetrable ti
 
 ![no_passage](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/3554b44e-2c7b-457d-b0be-729d206eb523)
 
-Now it is time to get creative and create the map chunk as you want using the tiles. If you want to add enemies and npcs make sure to add them under the correct nodes.
+Now it is time to get creative and create the map chunk as you want using the tiles.
+
+If you want to add enemies and NPCs make sure to add them under the correct nodes.
+
+![example_enemies](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/f6ed8ecf-f447-411d-8b4c-24ae7c18fc7b)
+![example_npcs](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/2f4f3e44-ceb3-4e85-a967-473cebc80ef6)
+
+Make sure to respect the Y sort of objects and test the map before pushing a PR.
+
