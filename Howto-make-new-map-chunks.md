@@ -8,7 +8,7 @@ This tutorial will delve into the intricacies of generating a new map chunk, ser
 ## Technical details of a map chunk
 To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene.
 Here you can see an example of a map chunk's scene tree.
-* WakeningForest(World) -> Root node of your chunk which should inherit the World class
+* BaseCamp(World) -> Root node of your chunk which should inherit the World class
   * Entities(Node2D) -> Grouping for all entities that should be synced from server to client
     * Enemies(Node2D) -> Enemies to be synced from server to client
     * NPCs(Node2D) -> NPCs to be sycned from server to client
