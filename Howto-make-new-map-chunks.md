@@ -44,5 +44,11 @@ The visual representation of the map chunk is achieved through the utilization o
 
 ![tilemap_settings](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/032d2146-ee7b-4b9b-938f-2cb94d2a7af1)
 
-Maintain a map size of 128 x 128 tiles to establish the appropriate dimensions for the map chunk.
+Maintain a map size of 128 x 128 tiles to establish the appropriate dimensions for the map chunk as shown on the image below.
+
 ![map_size](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/df8f2725-b74e-4dfe-8ee1-e24a61c40313)
+
+An important thing to do is to fill the edges and corner with an impenetrable tile to make sure on entities can move outside of the map.
+
+![no_passage](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/3554b44e-2c7b-457d-b0be-729d206eb523)
+
