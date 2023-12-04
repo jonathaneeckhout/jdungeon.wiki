@@ -6,7 +6,11 @@ Every Shard is comprised of a collection of unalterable map chunks interconnecte
 This tutorial will delve into the intricacies of generating a new map chunk, serving as the foundational building block for the expansive and immersive world of JDungeon. Follow the steps outlined here to seamlessly integrate your custom map into the game universe. Let's embark on the journey of bringing your unique vision to life within the JDungeon landscape.
 
 ## Technical details of a map chunk
-To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene. This scene, inheriting from the World class, can be exemplified with the provided code snippet found here: 
+To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene.
+
+![world_layout](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/4f0ded44-d102-4ab3-b286-4ae2b9942db2)
+
+This scene, inheriting from the World class, can be exemplified with the provided code snippet found here: 
 
 ``` python
 extends World
