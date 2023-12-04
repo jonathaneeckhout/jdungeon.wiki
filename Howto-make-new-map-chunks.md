@@ -8,15 +8,15 @@ This tutorial will delve into the intricacies of generating a new map chunk, ser
 ## Technical details of a map chunk
 To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene.
 Here you can see an example of a map chunk's scene tree.
-* World
-  * Entities -> Grouping for all entities that should be synced from server to client
-    * Enemies -> Enemies to be synced from server to client
-    * NPCs -> NPCs to be sycned from server to client
-    * Map -> The map used by server and client. 
-      * Ground -> The ground layer, ground tiles, paths, ect
-      * Deco -> items on top of the ground, buildings, plants, ...
-  * PlayerRespawnLocations -> Node grouping all the locations a player can spawn upon when died
-  * Portals -> Node group of all portals to interconnect servers with eachother
+* WakeningForest(World) -> Root node of your chunk which should inherit the World class
+  * Entities(Node2D) -> Grouping for all entities that should be synced from server to client
+    * Enemies(Node2D) -> Enemies to be synced from server to client
+    * NPCs(Node2D) -> NPCs to be sycned from server to client
+    * Map(Node2D) -> The map used by server and client. 
+      * Ground(TileMap) -> The ground layer, ground tiles, paths, ect
+      * Deco(TileMap) -> items on top of the ground, buildings, plants, ...
+  * PlayerRespawnLocations(Node2D) -> Node grouping all the locations a player can spawn upon when died
+  * Portals(Node2D) -> Node group of all portals to interconnect servers with eachother
 
 ![world_layout](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/4f0ded44-d102-4ab3-b286-4ae2b9942db2)
 
@@ -39,4 +39,8 @@ func _ready():
 
 ```
 
-The visual representation of the map chunk is achieved through the utilization of tilemaps. Ensure that the tilemap is configured with a scale of 2.0, matching the scale of the employed tileset. Maintain a map size of 128 x 128 tiles to establish the appropriate dimensions for the map chunk.
+The visual representation of the map chunk is achieved through the utilization of tilemaps. Ensure that the tilemap is configured with a scale of 2.0, matching the scale of the employed tileset. 
+
+![tilemap_settings](https://github.com/jonathaneeckhout/jdungeon/assets/44840503/032d2146-ee7b-4b9b-938f-2cb94d2a7af1)
+
+Maintain a map size of 128 x 128 tiles to establish the appropriate dimensions for the map chunk.
