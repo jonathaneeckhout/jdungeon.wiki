@@ -5,16 +5,17 @@ Every Shard is comprised of a collection of unalterable map chunks interconnecte
 
 This tutorial will delve into the intricacies of generating a new map chunk, serving as the foundational building block for the expansive and immersive world of JDungeon. Follow the steps outlined here to seamlessly integrate your custom map into the game universe. Let's embark on the journey of bringing your unique vision to life within the JDungeon landscape.
 
-## Technical details of a map chunk
+## How to create a new map chunk
 To generate a map chunk, utilize the Godot editor to craft a distinct Node2D scene.
 Here you can see an example of a map chunk's scene tree.
+
 * BaseCamp(World) -> Root node of your chunk which should inherit the World class
   * Entities(Node2D) -> Grouping for all entities that should be synced from server to client
     * Enemies(Node2D) -> Enemies to be synced from server to client
     * NPCs(Node2D) -> NPCs to be sycned from server to client
     * Map(Node2D) -> The map used by server and client. 
       * Ground(TileMap) -> The ground layer, ground tiles, paths, ect
-      * Deco(TileMap) -> items on top of the ground, buildings, plants, ...
+      * Deco(TileMap) -> Items on top of the ground, buildings, plants, ...
   * PlayerRespawnLocations(Node2D) -> Node grouping all the locations a player can spawn upon when died
   * Portals(Node2D) -> Node group of all portals to interconnect servers with eachother
 
